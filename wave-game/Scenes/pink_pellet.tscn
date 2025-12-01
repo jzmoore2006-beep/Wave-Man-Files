@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqq7aiacf7jlo"]
+
+[ext_resource type="Script" uid="uid://bfinll7ov4u6u" path="res://Scripts/projectile.gd" id="1_j4ynf"]
+[ext_resource type="Texture2D" uid="uid://cd610jdnugp5w" path="res://Assets/Projectile Sprites/Pink_Pellet(2).png" id="1_ksua7"]
+[ext_resource type="PackedScene" uid="uid://ddqu36tilnf32" path="res://Scenes/hurtzone.tscn" id="3_mf25e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mf25e"]
+radius = 3.0
+
+[node name="Pink_Pellet" type="Node2D"]
+z_index = 2
+script = ExtResource("1_j4ynf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ksua7")
+
+[node name="Hurtzone" parent="." instance=ExtResource("3_mf25e")]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtzone"]
+shape = SubResource("CircleShape2D_mf25e")
+
+[connection signal="body_entered" from="Hurtzone" to="Hurtzone" method="_on_body_entered"]

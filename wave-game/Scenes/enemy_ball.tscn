@@ -1,0 +1,121 @@
+[gd_scene load_steps=14 format=3 uid="uid://bwjm1nna15wb7"]
+
+[ext_resource type="Script" uid="uid://bn1xmosmo4s4h" path="res://Scripts/enemy_ball.gd" id="1_kmbcy"]
+[ext_resource type="Texture2D" uid="uid://d0b03gwqlgpuh" path="res://Assets/EnemySprites/Wave_Ball.png" id="2_irtac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8a5o"]
+atlas = ExtResource("2_irtac")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irtac"]
+atlas = ExtResource("2_irtac")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h6k5"]
+atlas = ExtResource("2_irtac")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfbe3"]
+atlas = ExtResource("2_irtac")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wclpe"]
+atlas = ExtResource("2_irtac")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqhob"]
+atlas = ExtResource("2_irtac")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcwwr"]
+atlas = ExtResource("2_irtac")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2hhf"]
+atlas = ExtResource("2_irtac")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfaj2"]
+atlas = ExtResource("2_irtac")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6h6k5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8a5o")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irtac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h6k5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfbe3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wclpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqhob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcwwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2hhf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfaj2")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gm1lh"]
+radius = 5.0
+
+[node name="Enemy_Ball" type="CharacterBody2D" groups=["Enemies"]]
+z_index = 1
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_kmbcy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6h6k5")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gm1lh")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_layers = 4
+avoidance_mask = 4
+
+[node name="Path_Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="RayPoint" type="Node2D" parent="."]
+
+[node name="RayCast2D" type="RayCast2D" parent="RayPoint" groups=["Enemies"]]
+target_position = Vector2(100, 0)
+collision_mask = 3
+hit_from_inside = true
+
+[node name="Shoot_Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Path_Timer" to="." method="_on_path_timer_timeout"]
+[connection signal="timeout" from="Shoot_Timer" to="." method="_on_shoot_timer_timeout"]
