@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvkmotnoro8i"]
+
+[ext_resource type="Texture2D" uid="uid://sfvm8xkwhdg6" path="res://Assets/Projectile Sprites/Pink_Bullet.png" id="1_tmvjq"]
+[ext_resource type="Script" uid="uid://bfinll7ov4u6u" path="res://Scripts/projectile.gd" id="1_vjimy"]
+
+[node name="pink_bullet" type="Node2D"]
+z_index = 1
+script = ExtResource("1_vjimy")
+is_pink_bullet = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tmvjq")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-4, 0)
+target_position = Vector2(8, 0)
+collision_mask = 3
+hit_from_inside = true

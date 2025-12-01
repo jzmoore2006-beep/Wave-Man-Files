@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dur8hxv2ewnym"]
+
+[ext_resource type="Script" uid="uid://co1bcf1a6dhtb" path="res://Scenes/gui.gd" id="1_bm56d"]
+[ext_resource type="Texture2D" uid="uid://c658r6k2s37fm" path="res://Assets/Other/Wave_Shield(2).png" id="2_n5m23"]
+
+[node name="Gui" type="CanvasLayer"]
+offset = Vector2(30, 30)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 30, 30)
+script = ExtResource("1_bm56d")
+
+[node name="Shield" type="Sprite2D" parent="."]
+texture = ExtResource("2_n5m23")
+hframes = 5
