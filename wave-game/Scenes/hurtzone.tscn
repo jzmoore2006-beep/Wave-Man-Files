@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://ddqu36tilnf32"]
-
-[ext_resource type="Script" uid="uid://cu8kv0xtpwsri" path="res://Scripts/hurtzone.gd" id="1_aqf4s"]
-
-[node name="Hurtzone" type="Area2D"]
-priority = 1
-script = ExtResource("1_aqf4s")
-scan_for_hit = true
